@@ -5,7 +5,8 @@ os_dpe_shell is a powershell extension for the avamar openstack dpe rest api.
 ## conventions
 commands to keystone/openstack api start with OS
 commands to avamar dpe api start with DPE
-
+##hint
+you can use the -verbose to the the json requests issued to Openstack / Avamar API
 
 it is expected to have openstack, dpe-proxy-service, dpe-proxy-image and api-image deployed .
 to get started:
@@ -45,7 +46,7 @@ the token is stored in the token member of the variable, and also metadata as ex
 we now can address each admin scope command with the -token $Admintoken.token
 also, login with a procejt admin, we will need taht for scoping on our projects
 ```Powershell
-$Project_Admintoken = Get-OSToken -OS_USERNAME Project_admin -OS_Password Password123! -scope project -OS_PROJECT_NAME clubse_Production
+$Project_Admintoken = Get-OSToken -OS_USERNAME Prod_admin -OS_Password Password123! -scope project -OS_PROJECT_NAME clubse_Production
 ```
 to prove the token works, we now run 
 ```Powershell
@@ -91,7 +92,21 @@ Get-OSservers -token $Project_Admintoken.Token -OS_PROJECT_ID f20cbca22e824deab6
 ```
 ![image](https://cloud.githubusercontent.com/assets/8255007/18752960/40a0ae46-80e4-11e6-8ba2-46b19bc553eb.png)
 
+to add an instance, use 
 
+```Powershell
+Add-DPEinstances -token $Project_Admintoken.Token -OS_Project_ID f20cbca22e824deab6eb309e5fb419ce -OS_Instance_ID 11049e15-47ed-4518-a076-05fcd90b769e -OS_Instance_Name cirros_test_for_avamar-1
+```
 
 ![image](https://cloud.githubusercontent.com/assets/8255007/18753133/bcbbc934-80e4-11e6-964a-c36d809fd316.png)
 ![image](https://cloud.githubusercontent.com/assets/8255007/18753161/cf7a32b8-80e4-11e6-8d8d-21690f59a8f6.png)
+
+
+##Start an Ad-Hoc Backup
+```Powershell
+Start-DPEbackups -token $Project_Admintoken.Token -OS_Instance_ID ce35cad6-3f2a-4fde-a5db-cbf502e4eb2f
+```
+![image](https://cloud.githubusercontent.com/assets/8255007/18754699/e1aea2b6-80e9-11e6-9681-e96c4283dd0b.png)
+
+##Backup Verify Backup Runs
+![image](https://cloud.githubusercontent.com/assets/8255007/18754637/a72c40a8-80e9-11e6-878f-86bf852db053.png)
