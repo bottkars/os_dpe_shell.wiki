@@ -90,3 +90,8 @@ you can use Get-OSservers to get the sinstances for a Projects:
 Get-OSservers -token $Project_Admintoken.Token -OS_PROJECT_ID f20cbca22e824deab6eb309e5fb419ce
 ```
 ![image](https://cloud.githubusercontent.com/assets/8255007/18752960/40a0ae46-80e4-11e6-8ba2-46b19bc553eb.png)
+
+
+
+![image](https://cloud.githubusercontent.com/assets/8255007/18753133/bcbbc934-80e4-11e6-964a-c36d809fd316.png)
+![image](https://cloud.githubusercontent.com/assets/8255007/18753161/cf7a32b8-80e4-11e6-8d8d-21690f59a8f6.png)
