@@ -79,6 +79,8 @@ Get-DPEprotectionProviders -token $Admintoken.Token | Add-DPEprojects -token $Ad
 ```
 ![image](https://cloud.githubusercontent.com/assets/8255007/18751442/5ccabc24-80df-11e6-8494-8fd6ef2876fe.png)
 
+the "admin project", domain and project should now pe propagated to avamar:
+![image](https://cloud.githubusercontent.com/assets/8255007/18751637/fb4effd6-80df-11e6-89c4-138f3eb9dd68.png)  
 
 
 
