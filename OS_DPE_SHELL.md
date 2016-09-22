@@ -82,5 +82,11 @@ Get-DPEprotectionProviders -token $Admintoken.Token | Add-DPEprojects -token $Ad
 the "admin project", domain and project should now pe propagated to avamar:
 ![image](https://cloud.githubusercontent.com/assets/8255007/18751637/fb4effd6-80df-11e6-89c4-138f3eb9dd68.png)  
 
+now we can start to add instances (nova servers) to the dpe !
+this is done as the project admin, not as provider admin !
+you can use Get-OSservers to get the sinstances for a Projects:
 
-
+```Powershell
+Get-OSservers -token $Project_Admintoken.Token -OS_PROJECT_ID f20cbca22e824deab6eb309e5fb419ce
+```
+![image](https://cloud.githubusercontent.com/assets/8255007/18752960/40a0ae46-80e4-11e6-8ba2-46b19bc553eb.png)
