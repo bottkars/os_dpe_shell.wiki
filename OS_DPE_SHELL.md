@@ -42,14 +42,17 @@ Admintoken = Get-OSToken -OS_USERNAME admin -OS_Password Password123! -scope pro
 the token is stored in the token member of the variable, and also metadata as expiration time, scoped project etc
 ![image](https://cloud.githubusercontent.com/assets/8255007/18750417/4cb17f8e-80db-11e6-9c1c-609e03421f91.png)
 
-we now can address each command with the -token $Admintoken.token
-
+we now can address each admin scope command with the -token $Admintoken.token
+also, login with a procejt admin, we will need taht for scoping on our projects
+```Powershell
+$Project_Admintoken = Get-OSToken -OS_USERNAME Project_admin -OS_Password Password123! -scope project -OS_PROJECT_NAME clubse_Production
+```
 to prove the token works, we now run 
 ```Powershell
-Get-OSprojects -token $Admintoken.Token | ft
+Get-OSprojects -token $Project_Admintoken.Token | ft
 ```
-![image](https://cloud.githubusercontent.com/assets/8255007/18750119/246ca054-80da-11e6-8af1-fbe6895299da.png)  
-
+![image](https://cloud.githubusercontent.com/assets/8255007/18750842/1bdc603e-80dd-11e6-8bc0-eb11d08766ee.png)
+ 
 as the first step, we register the Protection Provider with our avamar server
 the Command used is Register-DPEProtectionProvider  
 
@@ -58,3 +61,24 @@ Register-DPEprotectionProviders -token $Admintoken.Token
 ```
 
 ![image](https://cloud.githubusercontent.com/assets/8255007/18750274/c0e9d4e2-80da-11e6-9667-295bf6a4129d.png)
+
+you can view your registerd providers at any time with
+```Powershell
+Get-DPEprotectionProviders -token $Admintoken.Token
+```
+![image](https://cloud.githubusercontent.com/assets/8255007/18750898/5014e61e-80dd-11e6-8fcf-fef9ae3fc548.png)
+
+now we have to Register Projects to be used with Openstack DPE
+
+use  the command Get-OSprojects with Project Admin Scope to get you Project ID´s / Names
+and add the desired project to the potection provider 
+**this must be done using a provider admin**
+```Powershell
+Get-OSprojects -token $Project_Admintoken.Token | where name -match Prod
+Get-DPEprotectionProviders -token $Admintoken.Token | Add-DPEprojects -token $Admintoken.Token -OS_Project_ID f20cbca22e824deab6eb309e5fb419ce -OS_Project_Name clubse_Production
+```
+![image](https://cloud.githubusercontent.com/assets/8255007/18751442/5ccabc24-80df-11e6-8494-8fd6ef2876fe.png)
+
+
+
+
