@@ -12,9 +12,12 @@ it is expected to have openstack, dpe-proxy-service, dpe-proxy-image and api-ima
 to get started:
 load the os_dpe_module via powershell
 ```Powershell
-ipmo .\os_dpe_shell.psm1
+ipmo .\os_dpe_shell.psd1
 ```
-a profile.ps1 is located in the modules directory. 
+![image](https://cloud.githubusercontent.com/assets/8255007/18897049/0f461164-8527-11e6-9b41-d9fa42520e5f.png)
+
+a profile.ps1 that hosst the openstack config data is located in the modules directory. 
+##example
 ```
 $Global:OS_USERNAME = "admin"
 $Global:OS_PASSWORD = "Password123!"
@@ -32,42 +35,33 @@ adjust the values to your need and run
 ```
 .\profile.ps1
 ```
+![image](https://cloud.githubusercontent.com/assets/8255007/18897088/576301dc-8527-11e6-92ac-1f0cc540ba30.png)
+
+
 if you do  not use the profile.ps1, you have to specify default values with every command.
+login tokens for required commands will be created from the profile.ps1. if you do not have access to the ressources, you will receive a 403 message
 
-first things to get started with is done using the provider authentication. this means we need the token of an administrator with admin scope on the avamar project. the command use for this is Get_OStoken
 
-example:
-```Powershell
-Admintoken = Get-OSToken -OS_USERNAME admin -OS_Password Password123! -scope project -OS_PROJECT_NAME avamar
-```
-the token is stored in the token member of the variable, and also metadata as expiration time, scoped project etc
-![image](https://cloud.githubusercontent.com/assets/8255007/18750417/4cb17f8e-80db-11e6-9c1c-609e03421f91.png)
-
-we now can address each admin scope command with the -token $Admintoken.token
-also, login with a procejt admin, we will need taht for scoping on our projects
-```Powershell
-$Project_Admintoken = Get-OSToken -OS_USERNAME Prod_admin -OS_Password Password123! -scope project -OS_PROJECT_NAME clubse_Production
-```
 to prove the token works, we now run 
 ```Powershell
-Get-OSprojects -token $Project_Admintoken.Token | ft
+Get-OSprojects
 ```
-![image](https://cloud.githubusercontent.com/assets/8255007/18750842/1bdc603e-80dd-11e6-8bc0-eb11d08766ee.png)
- 
+![image](https://cloud.githubusercontent.com/assets/8255007/18897118/954325ea-8527-11e6-832c-192c0527e7d8.png)
+
 as the first step, we register the Protection Provider with our avamar server
 the Command used is Register-DPEProtectionProvider  
 
 ```Powershell
-Register-DPEprotectionProviders -token $Admintoken.Token
+Register-DPEprotectionProviders
 ```
 
 ![image](https://cloud.githubusercontent.com/assets/8255007/18750274/c0e9d4e2-80da-11e6-9667-295bf6a4129d.png)
 
 you can view your registerd providers at any time with
 ```Powershell
-Get-DPEprotectionProviders -token $Admintoken.Token
+Get-DPEprotectionProviders 
 ```
-![image](https://cloud.githubusercontent.com/assets/8255007/18750898/5014e61e-80dd-11e6-8fcf-fef9ae3fc548.png)
+![image](https://cloud.githubusercontent.com/assets/8255007/18897145/cd4f1eee-8527-11e6-914c-3425fd8108d8.png)
 
 now we have to Register Projects to be used with Openstack DPE
 
@@ -75,8 +69,8 @@ use  the command Get-OSprojects with Project Admin Scope to get you Project ID´
 and add the desired project to the potection provider 
 **this must be done using a provider admin**
 ```Powershell
-Get-OSprojects -token $Project_Admintoken.Token | where name -match Prod
-Get-DPEprotectionProviders -token $Admintoken.Token | Add-DPEprojects -token $Admintoken.Token -OS_Project_ID f20cbca22e824deab6eb309e5fb419ce -OS_Project_Name clubse_Production
+Get-OSprojects | where name -match Prod
+Get-DPEprotectionProviders  | Add-DPEprojects -OS_Project_ID f20cbca22e824deab6eb309e5fb419ce -OS_Project_Name clubse_Production
 ```
 ![image](https://cloud.githubusercontent.com/assets/8255007/18751442/5ccabc24-80df-11e6-8494-8fd6ef2876fe.png)
 
